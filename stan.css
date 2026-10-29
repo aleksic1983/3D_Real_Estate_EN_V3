@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#09111d;--panel:#121e2d;--line:#2a394c;--gold:#ecc17d;--gold2:#c99a58;--text:#f4f4f1;--muted:#a7b6c5}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:linear-gradient(145deg,#0b1521,#09111b 48%,#0a1625);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;min-height:100dvh}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}[hidden]{display:none!important}
+.property-page{min-height:100dvh;display:flex;flex-direction:column}
+.property-header{height:82px;flex-shrink:0;border-bottom:1px solid var(--line);padding:0 clamp(22px,4.2vw,78px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:#0c1520}
+.property-brand{display:flex;align-items:center;gap:11px;color:var(--gold)}.brand-symbol{width:36px;height:40px;flex:none}.property-brand span{display:flex;flex-direction:column;gap:3px}.property-brand strong{font:800 19px/1.1 'Manrope',sans-serif;letter-spacing:-.6px;color:#fff}.property-brand small{font-size:8px;letter-spacing:1.8px;font-weight:800;color:var(--gold)}
+.header-back{font-size:12px;color:#d4dfeb;font-weight:700;border:1px solid #43566e;background:#162336;border-radius:10px;padding:12px 17px;white-space:nowrap;transition:.2s}.header-back:hover{border-color:var(--gold);color:var(--gold)}
+.property-main{width:min(1500px,100%);padding:clamp(28px,3.4vw,54px) clamp(22px,4.2vw,78px) 65px;margin:0 auto;flex:1}
+.property-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:35px}.eyebrow{display:flex;align-items:center;gap:13px;letter-spacing:2.1px;font-size:10px;font-weight:800;color:var(--gold)}.eyebrow-stroke{height:1px;width:27px;background:var(--gold)}.demo-label{border:1px solid #735d3e;color:#d7b27c;padding:6px 8px;border-radius:5px;font-size:8px;letter-spacing:1.25px}.property-intro h1{margin:12px 0 8px;font:800 clamp(44px,5.7vw,86px)/1.1 'Manrope',sans-serif;letter-spacing:-3.8px}.title-period{color:var(--gold)}.property-subtitle{color:var(--muted);font-size:14px;margin:0;line-height:1.7}.intro-right{display:flex;flex-direction:column;gap:13px;align-items:flex-end;margin-bottom:7px}.unit-ref{font-weight:800;color:#7990a5;letter-spacing:1.6px;font-size:9px}.status-chip{border:1px solid #36715f;color:#77e8bd;background:#183e32;border-radius:100px;padding:10px 16px;font-size:12px;font-weight:800}.status-chip.reserved{border-color:#987a42;background:#3b321f;color:#ffd18b}.status-chip.sold{border-color:#95565a;background:#41252a;color:#ffaaaa}
+.property-layout{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(315px,.8fr);gap:clamp(22px,3vw,48px);align-items:start}.property-primary{min-width:0}.property-visual{position:relative;background:linear-gradient(145deg,#1a3040,#0d1926);border:1px solid #34465b;border-radius:16px;overflow:hidden;aspect-ratio:1.54;max-height:650px;box-shadow:0 25px 50px #03060d4a}.property-visual.has-interior img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.91) contrast(1.03)}.property-visual.has-interior:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07121edb,transparent 43%)}.visual-caption{position:absolute;z-index:1;bottom:20px;left:20px;right:20px;max-width:max-content;border:1px solid #e3bb7980;background:#111d2bdb;padding:10px 12px;border-radius:8px;font-size:9px;font-weight:800;letter-spacing:1.2px;color:#f0d2a2;line-height:1.55}.placeholder-visual{display:grid;place-items:center;background:radial-gradient(circle at 60% 32%,#24364a,#111c2b 58%,#0c1622)}.visual-placeholder{display:flex;flex-direction:column;text-align:center;align-items:center;padding:25px;gap:12px}.placeholder-monogram{display:grid;place-items:center;color:#d8b47e;width:95px;height:95px;border:1px solid #aa865866;border-radius:18px;font:800 32px 'Manrope',sans-serif;box-shadow:0 0 90px #e1b47011}.visual-placeholder>span:not(.placeholder-monogram){letter-spacing:1.8px;font-size:10px;color:var(--gold)}.visual-placeholder strong{font:800 clamp(15px,2vw,23px) 'Manrope',sans-serif}.visual-placeholder small{font-size:12px;color:#b7c4d1}.visual-footer{display:flex;justify-content:space-between;gap:18px;margin:15px 3px 0;color:#8295a8;font-size:10px;letter-spacing:1.2px}.visual-index{color:var(--gold)}
+.info-section{padding:clamp(28px,3vw,48px) 0}.section-eyebrow,.summary-heading,.plan-heading{letter-spacing:1.8px;font-weight:800;font-size:10px;color:#e5bd80}.info-section h2{font:800 clamp(23px,3vw,35px)/1.25 'Manrope',sans-serif;letter-spacing:-1px;margin:15px 0 13px}.info-section p{font-size:14px;color:#aab8c8;line-height:1.85;margin:0;max-width:610px}
+.property-aside{border:1px solid #35465b;border-radius:16px;padding:clamp(20px,2.5vw,32px);background:linear-gradient(145deg,#192738,#111c2a);box-shadow:0 18px 45px #0003}.summary-heading{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid #334357}.mini-dot{height:8px;width:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px #ecc17d1a}.area-hero{padding:25px 0 27px}.area-hero>span{font-size:10px;letter-spacing:1.3px;color:#95a7ba;font-weight:700}.area-hero>div{display:flex;gap:11px;align-items:baseline;margin-top:3px}.area-hero strong{font:800 clamp(58px,5vw,82px)/1.1 Manrope,sans-serif;letter-spacing:-4px;color:#fff}.area-hero div span{font:800 26px Manrope,sans-serif;color:var(--gold)}.fact-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #34465b;border-bottom:1px solid #34465b;gap:27px 16px;padding:23px 0}.fact{display:flex;flex-direction:column;gap:8px}.fact span{font-size:9px;font-weight:800;letter-spacing:1.5px;color:#8195a9}.fact strong{font:800 14px Manrope,sans-serif;color:#f0f3f5}
+.plan-area{padding-top:28px}.plan-heading{display:flex;justify-content:space-between;align-items:center}.dot-outline{border:1px solid var(--gold);height:10px;width:10px;border-radius:50%}.plan-empty{margin-top:18px;border:1px dashed #596675;border-radius:11px;background:#101c2b;min-height:215px;padding:19px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}.plan-empty svg{height:86px;width:86px;color:#a38b66;opacity:.56;margin-bottom:13px}.plan-empty strong{font-size:12px;color:#f1e5d3}.plan-empty p{max-width:290px;color:#9aabba;font-size:11px;line-height:1.65;margin:8px auto 0}
+.property-actions{margin-top:23px}.primary-action,.secondary-action{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;width:100%;min-height:53px;font-weight:800;font-size:13px;cursor:pointer;transition:.2s}.primary-action{justify-content:space-between;background:linear-gradient(130deg,#f0c886,#d5a65e);color:#172333;padding:0 19px;border:1px solid #ffdf9f}.primary-action:hover{filter:brightness(1.08)}.primary-action span{font-size:19px}.secondary-action{background:#1f3042;border:1px solid #61748a;color:#e7edf3;margin-top:11px}.secondary-action:hover{border-color:#dfb979;color:var(--gold)}.walk-caption{color:#91a6b9;font-size:11px;line-height:1.6;margin:9px 0 13px}.copy-feedback{color:#a6e5c9;font-size:11px;min-height:1.2em;margin:8px 0}.contact-note{border-top:1px solid #34465b;padding-top:21px;margin-top:14px}.contact-note span{color:#e0b677;font-size:9px;letter-spacing:1.7px;font-weight:800}.contact-note p{font-size:11px;color:#9aabba;line-height:1.65;margin:9px 0 0}
+.property-footer{background:#0c1520;border-top:1px solid #26374a;padding:21px clamp(22px,4.2vw,78px);font-size:10px;color:#7b8da0;display:flex;justify-content:space-between;gap:16px;line-height:1.6}
+.missing-property{min-height:58dvh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.missing-property>span{letter-spacing:2px;color:var(--gold);font-weight:800;font-size:10px}.missing-property h1{font:800 clamp(35px,5vw,65px) Manrope,sans-serif;margin:15px 0}.missing-property p{color:#b9c8d5;font-size:15px}.missing-property a{display:inline-block;background:var(--gold);border-radius:8px;padding:13px 16px;color:#111e2d;font-weight:800;margin-top:20px}
+@media(max-width:1020px){.property-layout{grid-template-columns:minmax(0,1fr) 325px;gap:20px}.property-main{padding-inline:25px}.property-header{padding-inline:25px}.property-footer{padding-inline:25px}.property-aside{padding:20px}.property-visual{aspect-ratio:1.2}}
+@media(max-width:800px){.property-layout{grid-template-columns:1fr}.property-visual{aspect-ratio:16/9}.property-aside{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}.summary-heading,.area-hero,.fact-grid,.plan-area,.property-actions,.contact-note{grid-column:1/-1}.fact-grid{grid-template-columns:repeat(4,1fr)}.plan-empty{min-height:180px}}
+@media(max-width:560px){.property-header{height:69px;padding:0 16px}.property-brand strong{font-size:16px}.property-brand small{letter-spacing:1px;font-size:6px}.brand-symbol{width:30px;height:34px}.header-back{padding:10px;font-size:11px}.property-main{padding:27px 16px 45px}.property-intro{align-items:flex-start;gap:14px}.property-intro h1{letter-spacing:-2px;font-size:47px;margin:12px 0 6px}.property-subtitle{font-size:12px}.intro-right{margin-top:37px;gap:8px}.status-chip{padding:8px 10px;font-size:10px}.unit-ref{font-size:8px}.eyebrow{font-size:8px;letter-spacing:1px;gap:7px}.eyebrow-stroke{width:16px}.demo-label{padding:5px;font-size:7px}.property-visual{aspect-ratio:4/3;border-radius:11px}.visual-caption{bottom:10px;left:10px;right:10px;font-size:8px;letter-spacing:.6px}.property-aside{display:block}.fact-grid{grid-template-columns:1fr 1fr}.visual-footer{font-size:8px}.property-footer{padding:18px 16px;flex-direction:column;gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+.compare-single{margin-top:12px;text-decoration:none}.compare-single:hover{color:#ecc17d}
+
+/* V8.5 — glavni konceptualni tlocrt, PDF i zaseban 3D promo */
+.property-visual.has-plan{background:#f6f2e9;aspect-ratio:1200/840;max-height:none;display:flex;align-items:center}
+.property-visual.has-plan img#plan-hero:not([hidden]){display:block;width:100%;height:100%;object-fit:contain;filter:none}
+.property-visual.has-plan:after{display:none}
+.interior-mini{display:flex;align-items:center;gap:18px;margin-top:22px;padding:15px;border:1px solid #39516a;border-radius:12px;background:#152435}
+.interior-mini img{width:180px;max-width:37%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.interior-mini strong{color:#eac286;letter-spacing:1.3px;font-size:10px}
+.interior-mini p{font-size:11px;line-height:1.65;color:#a6b8c9;margin:8px 0 0}
+.plan-preview-link{margin-top:16px;display:block;text-decoration:none;border:1px solid #566b7d;border-radius:10px;background:#f4f0e8;overflow:hidden;position:relative}
+.plan-preview-link img{width:100%;height:auto;display:block}
+.plan-preview-link span{display:block;text-align:center;background:#1f3144;color:#efc891;font-size:11px;font-weight:800;padding:11px}
+.plan-preview-link:hover{border-color:#e8c38c}
+.plan-disclaimer{margin:9px 0 0;color:#a8b8c9;font-size:10px;line-height:1.5}
+.pdf-download{border-color:#ad8954;color:#f1d097;background:#2b3440}
+.pdf-download:hover{border-color:#f5cf91;background:#354154}
+@media(max-width:560px){.interior-mini{gap:12px}.interior-mini img{width:110px}.property-visual.has-plan{aspect-ratio:1200/840}}
+
+/* V8.6: wide architectural render of apartment 301, never crop doors or labels */
+.property-visual.has-plan:has(#plan-hero[src*="apartment-301-floorplan-en"]) {aspect-ratio:2103/748;max-height:none;background:#f8f5f0}
+.property-visual.has-plan:has(#plan-hero[src*="apartment-301-floorplan-en"]) img#plan-hero{width:100%;height:auto;max-height:none;object-fit:contain}
+@media(max-width:800px){.property-visual.has-plan:has(#plan-hero[src*="apartment-301-floorplan-en"]){aspect-ratio:2103/748}}
+
+
+/* V9.0 — deljenje direktnog linka stana */
+.share-action{gap:11px;min-height:55px}
+.share-action svg{width:17px;height:17px;flex:none;color:#eac186}
+.share-feedback{color:#a6e5c9;font-size:11px;min-height:1.25em;margin:9px 0 0;line-height:1.6}
+.share-local-note{color:#aebdcb;background:#192839;border-left:2px solid #b58a4d;border-radius:0 7px 7px 0;padding:10px 12px;font-size:11px;line-height:1.6;margin:10px 0 0}
+
+/* V9.1 — kontakt forma povezana sa izabranim stanom */
+.inquiry-action{color:#f7d6a2;border-color:#c69a5b;background:#283445;justify-content:space-between;padding:0 17px}
+.inquiry-action:hover{background:#354459;border-color:#efc986}
+.inquiry-action span{font-size:20px;font-weight:400}
+.inquiry-dialog{border:1px solid #53647a;border-radius:18px;background:linear-gradient(160deg,#1a2a3a,#101b2a);color:#f3f4f5;width:min(650px,calc(100% - 28px));max-height:min(92dvh,940px);padding:0;box-shadow:0 30px 100px #000a;overflow:auto}
+.inquiry-dialog::backdrop{background:rgba(4,10,18,.82);backdrop-filter:blur(5px)}
+.inquiry-header{display:flex;align-items:flex-start;justify-content:space-between;padding:27px 30px 22px;gap:14px;border-bottom:1px solid #374a5f}
+.inquiry-eyebrow{color:#e9be80;letter-spacing:1.8px;font-weight:800;font-size:10px}
+.inquiry-header h2{font:800 clamp(22px,4vw,29px)/1.26 Manrope,sans-serif;letter-spacing:-.75px;margin:12px 0 8px}
+.inquiry-header p{color:#aebdcc;font-size:12px;line-height:1.7;margin:0}
+.inquiry-close{flex:none;width:35px;height:35px;border:1px solid #53657b;background:#23354a;color:#f1f5f9;border-radius:10px;font-size:24px;line-height:1;cursor:pointer}
+.inquiry-close:hover{border-color:#d8b178;color:#f5cc90}
+#apartment-inquiry{padding:23px 30px 28px}
+.inquiry-honeypot{display:none!important}
+.inquiry-unit{background:#172639;border:1px solid #53647b;border-radius:11px;padding:16px 18px;margin-bottom:21px;display:flex;flex-direction:column;gap:6px}
+.inquiry-unit span{font-size:9px;color:#dfbd85;font-weight:800;letter-spacing:1.45px}
+.inquiry-unit strong{font:800 18px Manrope,sans-serif}
+.inquiry-unit small{color:#9eafc0;font-size:10px;line-height:1.6}
+.inquiry-fields{display:grid;grid-template-columns:1fr 1fr;gap:17px 14px}
+.inquiry-fields>label{display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:800;color:#e7ecf2}
+.inquiry-fields>label span,.inquiry-consent strong{color:#f0b86d}
+.inquiry-fields>label small{color:#a2b1c2;font-size:10px;font-weight:500}
+.inquiry-fields .inquiry-wide{grid-column:1 / -1}
+.inquiry-fields input,.inquiry-fields textarea{width:100%;border-radius:9px;border:1px solid #53677d;background:#0d1b2b;color:#f8f9fb;padding:13px 14px;font:500 13px 'DM Sans',sans-serif;min-height:46px;outline:none}
+.inquiry-fields input::placeholder,.inquiry-fields textarea::placeholder{color:#8395aa}
+.inquiry-fields input:focus,.inquiry-fields textarea:focus{border-color:#e6bd7d;box-shadow:0 0 0 3px #e6bd7d23}
+.inquiry-fields textarea{resize:vertical;min-height:104px}
+.inquiry-consent{display:flex;align-items:flex-start;gap:11px;margin-top:21px;font-size:11px;line-height:1.65;color:#c1cdda;cursor:pointer}
+.inquiry-consent input{accent-color:#d9ad71;margin-top:4px;width:17px;height:17px;flex:none}
+.inquiry-privacy-note{font-size:10px;line-height:1.6;color:#a6b4c2;margin:11px 0 0}
+.inquiry-feedback{min-height:1.3em;font-size:12px;line-height:1.65;margin:14px 0 0}
+.inquiry-feedback.is-demo{color:#f0c783}.inquiry-feedback.is-success{color:#9ee4be}.inquiry-feedback.is-error{color:#ffabab}
+.inquiry-buttons{display:flex;gap:12px;margin-top:17px}
+.inquiry-cancel,.inquiry-submit{min-height:47px;border-radius:9px;padding:0 18px;font-weight:800;font-size:12px;cursor:pointer}
+.inquiry-cancel{background:#233448;border:1px solid #53677d;color:#dfebf5;flex:1}
+.inquiry-submit{background:linear-gradient(130deg,#f1c984,#d1a15c);border:1px solid #f2d29d;color:#192534;flex:2}
+.inquiry-submit:disabled{cursor:wait;opacity:.65}
+@media(max-width:560px){.inquiry-header{padding:22px 18px 18px}.inquiry-dialog{max-height:calc(100dvh - 18px)}#apartment-inquiry{padding:19px 18px 22px}.inquiry-fields{grid-template-columns:1fr;gap:14px}.inquiry-fields .inquiry-wide{grid-column:auto}.inquiry-header h2{font-size:22px}}
+
+.inquiry-thank-you{margin:12vh auto 0;max-width:640px;text-align:center}.inquiry-thank-you h1{font:800 clamp(31px,5vw,48px)/1.2 Manrope,sans-serif;margin:17px auto 13px}.inquiry-thank-you>p{color:#c1d0dd;line-height:1.8;font-size:14px}.inquiry-thank-you .primary-action{margin:25px auto 0;max-width:320px;text-decoration:none}
+/* Polja: obavezna zvezdica i opis ostaju u istom redu sa nazivom. */
+.inquiry-fields>label{display:block}
+.inquiry-fields input,.inquiry-fields textarea{display:block;margin-top:8px}

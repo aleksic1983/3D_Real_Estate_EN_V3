@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b121c" />
+  <meta name="description" content="Digital Nest 3D Real Estate: an interactive 3D architectural showcase." />
+  <title>Explore the Building in 3D | Digital Nest</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./guided-tour.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Digital Nest website">
+        <svg class="brand-mark" viewBox="0 0 42 46" fill="none" aria-hidden="true"><path d="M5 40V16L21 3l16 13v24" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M15 40V24h12v16" stroke="currentColor" stroke-width="2.5"/><path d="M2 41h38" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="brand-label"><strong>Digital Nest</strong><small>3D REAL ESTATE EXPERIENCE</small></span>
+      </a>
+      <nav aria-label="Main navigation" class="primary-nav">
+        <span class="nav-item nav-active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5M12 12 3 7m9 5v10"/></svg>3D View</span>
+        <button class="nav-item nav-button" type="button" id="about-open">About This Project</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <section class="viewer-area" aria-label="Interactive 3D building">
+        <div class="viewer-canvas" id="viewer" role="img" aria-label="3D model of a residential building. Drag to rotate and scroll to zoom."></div>
+        <div class="viewer-vignette" aria-hidden="true"></div>
+
+        <!-- V9.1 update: intro is local to the existing viewer, not a new page. -->
+        <div class="construction-intro" id="construction-intro" role="region" aria-label="Building construction animation">
+          <video id="construction-video" class="construction-intro__video" muted playsinline preload="none"
+                 poster="./assets/DN_Construction_V3_Poster.jpg" aria-label="AI-generated building construction animation"></video>
+          <div class="construction-intro__shade" aria-hidden="true"></div>
+          <div class="construction-intro__top">
+            <span class="construction-intro__eyebrow">DIGITAL NEST · FROM CONCEPT TO COMPLETION</span>
+            <button class="construction-intro__skip" id="intro-skip" type="button">Skip Intro <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="construction-intro__bottom">
+            <div><span class="construction-intro__label">INTRO ANIMATION</span><strong>From an empty plot to a new home.</strong></div>
+            <button class="construction-intro__play" id="intro-play" type="button" hidden>▶ Play Animation</button>
+          </div>
+        </div>
+        <button id="guide-open" class="dn-guide-replay" type="button" aria-label="Start the site guide">? Guide</button>
+        <button id="intro-replay" class="intro-replay" type="button" hidden title="Replay the construction animation">▶ Watch Construction</button>
+
+        <div class="heading-overlay">
+          <p class="eyebrow"><span class="eyebrow-line"></span> DIGITAL NEST · INTERACTIVE DEMO</p>
+          <h1>Explore the Building.<br /><em>Find Your Apartment.</em></h1>
+          <p>Interactive property showcase — demonstration data.</p>
+        </div>
+
+        <div class="help-pill" id="help-pill">
+          <span class="help-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 2v8"/></svg></span>
+          <span><strong>Explore the Model</strong><small>Rotate, zoom or select an apartment marker</small></span>
+        </div>
+
+        <div id="focus-indicator" class="focus-indicator" role="status" aria-live="polite" hidden>
+          <span class="focus-indicator-kicker">SELECTED APARTMENT IN FOCUS</span>
+          <strong id="focus-unit">APARTMENT 301</strong>
+          <small>The gold marker indicates a demo location, not the apartment's actual boundaries.</small>
+        </div>
+
+        <div class="loading" id="loading" aria-live="polite">
+          <div class="loading-inner">
+            <div class="loading-spinner"></div>
+            <strong id="loading-title">Loading 3D Model</strong>
+            <span id="loading-desc">Preparing your interactive experience…</span>
+            <div class="progress-track"><div id="progress-bar"></div></div>
+            <button id="retry-button" class="retry-button" hidden type="button">Try Again</button>
+          </div>
+        </div>
+
+        <div class="viewer-footer">
+          <div class="camera-control-bar" aria-label="3D viewer controls">
+            <button class="icon-button" type="button" id="zoom-in" title="Zoom In" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M10.5 7v7M7 10.5h7M16 16l5 5"/></svg></button>
+            <button class="icon-button" type="button" id="zoom-out" title="Zoom Out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M7 10.5h7M16 16l5 5"/></svg></button>
+            <span class="control-divider"></span>
+            <button class="icon-button" type="button" id="reset-camera" title="Reset View" aria-label="Reset camera position"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 7M3 4v7h7"/></svg></button>
+            <button class="icon-button" type="button" id="fullscreen" title="Full Screen" aria-label="Enter full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button>
+          </div>
+          <span class="viewer-footer-hint">360° VIEW · APARTMENT SELECTION</span>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="3D presentation controls">
+        <div class="sidebar-upper">
+          <div class="section-topline"><span class="round-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5M12 12 3 7m9 5v10"/></svg></span><span>EXPLORE THE BUILDING</span></div>
+          <h2>Explore the Building.<br /><span>Find Your Apartment.</span></h2>
+          <p class="sidebar-lede">Choose an apartment from the list or select its number on the building. The view will focus on its demonstration position. Open the details page to explore further.</p>
+          <div class="status-card"><span class="live-dot"></span><span id="model-status">Loading model…</span><span class="status-type">3D · GLB</span></div>
+
+          <section class="apartments-section" aria-label="Choose an apartment">
+            <div class="block-heading"><span>DEMO APARTMENTS</span><small>06 APARTMENTS</small></div>
+            <div class="demo-note"><span class="demo-note-dot"></span> Apartment details and marker locations are illustrative. The model does not define the actual boundaries of individual apartments.</div>
+            <div id="apartment-list" class="apartment-list" aria-label="Apartment list"></div>
+            <a id="compare-apartments" class="compare-entry" href="./uporedi.html?a=301&b=202"><span class="compare-entry-icon" aria-hidden="true">⇄</span><span><strong>Compare Two Apartments</strong><small>One screen · two apartments</small></span><span aria-hidden="true">↗</span></a>
+          </section>
+
+          <section id="apartment-details" class="apartment-details" aria-live="polite" hidden>
+            <div class="details-head"><span class="details-eyebrow">SELECTED APARTMENT</span><button id="clear-apartment" type="button" aria-label="Close apartment details">×</button></div>
+            <div class="details-title"><h3 id="detail-name">Apartment 101</h3><span id="detail-status" class="availability-pill">Available</span></div>
+            <div class="details-grid">
+              <div><small>FLOOR</small><strong id="detail-floor">First floor</strong></div>
+              <div><small>AREA</small><strong id="detail-area">63 m²</strong></div>
+              <div><small>LAYOUT</small><strong id="detail-rooms">Two-room flat + study</strong></div>
+              <div><small>STATUS</small><strong id="detail-status-text">Available</strong></div>
+            </div>
+            <p class="details-description">The façade marker is illustrative. Apartment details open on a separate page.</p>
+            <a class="detail-page-action" id="open-details" href="./stan.html?stan=301">View Apartment Details <span aria-hidden="true">↗</span></a>
+            <a class="compare-details-link" id="compare-selected" href="./uporedi.html?a=301&b=202">⇄ Compare with Another Apartment</a>
+          </section>
+
+          <section class="views-section" aria-label="Viewing angles">
+            <div class="block-heading"><span>QUICK VIEWS</span><small>01 / 04</small></div>
+            <div class="views-grid">
+              <button type="button" class="view-button selected" data-view="0" aria-pressed="true"><span class="view-number">01</span><span>View 1</span></button>
+              <button type="button" class="view-button" data-view="1" aria-pressed="false"><span class="view-number">02</span><span>View 2</span></button>
+              <button type="button" class="view-button" data-view="2" aria-pressed="false"><span class="view-number">03</span><span>View 3</span></button>
+              <button type="button" class="view-button" data-view="3" aria-pressed="false"><span class="view-number">04</span><span>View 4</span></button>
+            </div>
+          </section>
+
+          <button class="auto-row" type="button" id="auto-rotate" aria-pressed="false">
+            <span class="auto-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 8A8 8 0 0 0 5 6M4 2v5h5M4 16a8 8 0 0 0 15 2m1 4v-5h-5"/></svg></span>
+            <span class="auto-copy"><strong>Auto Rotation</strong><small>Slowly rotate the building</small></span>
+            <span class="switch"><span class="switch-knob"></span></span>
+          </button>
+        </div>
+        <div class="sidebar-lower">
+          <p class="attribution">3D model: <a href="https://sketchfab.com/3d-models/residential-complex-modern-apartment-building-568b83a809ec40ed9eb66591adea95c7" target="_blank" rel="noopener noreferrer">zigurat architecture studio / saeedakbari</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Interior: <a href="https://sketchfab.com/3d-models/modern-apartment-1fbb649cd6624f2bb7b7d6e30c6533a5" target="_blank" rel="noopener noreferrer">Visthétique</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Models adapted for this demonstration.</p>
+        </div>
+      </aside>
+    </main>
+</div>
+
+  <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title">
+    <button type="button" class="dialog-close" id="about-close" aria-label="Close">×</button>
+    <span class="modal-eyebrow">DIGITAL NEST · 3D REAL ESTATE</span>
+    <h2 id="about-title">Interactive Property Showcase</h2>
+    <p>This interactive showcase lets visitors rotate and zoom into a 3D building, choose apartments, explore property details and compare two units side by side.</p>
+    <p>For selected demonstration apartments, visitors can also explore a separate interior model in a free-roaming virtual walkthrough. The interface illustrates a reusable web experience, not a live property listing.</p>
+    <p class="modal-note">This is a portfolio demonstration. Apartment numbers, floor areas, layouts, availability and façade markers are illustrative, not real property information. Model creators and licence credits are provided on this page.</p>
+    <button type="button" class="modal-confirm" id="about-confirm">Continue Exploring</button>
+  </dialog>
+
+  <script type="module" src="./main.js"></script>
+  <script defer src="./guided-tour.js"></script>
+</body>
+</html>

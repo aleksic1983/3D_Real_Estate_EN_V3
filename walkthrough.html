@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover" />
+ <meta name="theme-color" content="#0b121c" />
+ <title>3D Apartment Walkthrough | Digital Nest</title>
+ <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+ <link rel="stylesheet" href="./walkthrough.css" />
+ <link rel="stylesheet" href="./guided-tour.css" />
+ <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"}}</script>
+</head>
+<body>
+ <div class="walk-app">
+  <header class="walk-header">
+   <a class="brand" href="./stan.html?stan=301" aria-label="Back to apartment 301 details">
+    <svg width="31" height="37" viewBox="0 0 42 46" fill="none" aria-hidden="true"><path d="M5 40V16L21 3l16 13v24M15 40V24h12v16M2 41h38" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+    <span><strong>Digital Nest</strong><small>3D REAL ESTATE EXPERIENCE</small></span>
+   </a>
+   <div class="walk-header-right"><span id="walk-unit-tag" class="tag">3D WALKTHROUGH · DEMO</span><a class="back" href="./stan.html?stan=301">← Back to Apartment</a></div>
+  </header>
+  <main class="walk-main">
+   <div id="walk-viewer" class="walk-viewer" aria-label="Interactive 3D apartment walkthrough"></div>
+   <button id="guide-open" class="dn-walk-guide-replay" type="button" aria-label="3D walkthrough help">? Help</button>
+   <div class="walk-top"><div class="badge"><span class="dot"></span><span id="walk-status">Loading</span></div><span id="walk-blocked" class="blocked"></span></div>
+   <div id="walk-crosshair" class="crosshair" hidden></div>
+   <div id="walk-loading" class="walk-loading">
+    <div class="loading-panel"><span class="eyebrow">DIGITAL NEST · FIRST PERSON VIEW</span>
+     <h1 id="walk-loading-title">Preparing the 3D Interior</h1>
+     <p id="walk-loading-desc">Please wait.</p>
+     <div class="progress-line"><div id="walk-progress"></div></div>
+     <button id="walk-start" disabled>Start 3D Walkthrough <span>→</span></button>
+     <small>This demonstration interior is a separate model and is not a real apartment in the displayed building.</small>
+    </div>
+   </div>
+   <div class="walk-hint" id="walk-hint"><strong>Explore the Interior Freely</strong><span>Start the tour, then click the view to control the camera.</span></div>
+   <!-- Mobilna navigacija postoji samo na uređajima sa dodirnim upravljanjem. -->
+   <div id="mobile-controls" class="mobile-controls" aria-label="Touch controls" hidden>
+    <div class="mobile-joystick-wrap">
+     <span class="mobile-control-label">MOVEMENT</span>
+     <div id="mobile-joystick" class="mobile-joystick" role="group" aria-label="Virtual movement joystick">
+      <span class="joystick-ring" aria-hidden="true"></span>
+      <span id="mobile-joystick-knob" class="mobile-joystick-knob" aria-hidden="true"></span>
+     </div>
+    </div>
+    <div class="mobile-look-hint" aria-hidden="true"><span class="look-gesture">↔</span><span>Drag to Look Around</span></div>
+   </div>
+   <div class="walk-bottom">
+    <div class="instructions"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span><span class="mouse">◉</span> Mouse or trackpad · look around</span><span><kbd>Shift</kbd> Sprint</span><span><kbd>Esc</kbd> Release Cursor</span></div>
+    <div class="actions"><button id="walk-pause" type="button" hidden>Release Mouse</button><button id="walk-reset" type="button">↻ Reset Position</button></div>
+   </div>
+   <div class="walk-footer"><span>EYE LEVEL 1.60 m · WALL COLLISIONS</span><span id="walk-meshes">3D Interior</span></div>
+   <div id="walk-credit" class="walk-credit" hidden>3D model: <a href="https://sketchfab.com/3d-models/appartement-6a7a5fe208344b2e8123a88923dbd5b3" target="_blank" rel="noopener">Appartement — SrMonteiro</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></div>
+ </main>
+ </div>
+ <script type="module" src="./walkthrough.js"></script>
+ <script defer src="./guided-tour.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1420" />
+  <meta name="description" content="Digital Nest 3D Real Estate — details for a selected demonstration apartment." />
+  <title>Apartment Details | Digital Nest</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./stan.css" />
+</head>
+<body>
+ <div class="property-page">
+  <header class="property-header">
+   <a class="property-brand" href="./index.html" aria-label="Digital Nest — back to the building">
+    <svg class="brand-symbol" viewBox="0 0 42 46" fill="none" aria-hidden="true"><path d="M5 40V16L21 3l16 13v24M15 40V24h12v16M2 41h38" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+    <span><strong>Digital Nest</strong><small>3D REAL ESTATE EXPERIENCE</small></span>
+   </a>
+   <a id="back-building-top" class="header-back" href="./index.html">← Back to Building</a>
+  </header>
+
+  <main id="property-content" class="property-main">
+   <section class="property-intro" aria-labelledby="property-title">
+    <div class="intro-copy">
+     <div class="eyebrow"><span class="eyebrow-stroke"></span> APARTMENT DETAILS <span class="demo-label">DEMO DATA</span></div>
+     <h1 id="property-title">Apartment <span id="property-number">301</span><span class="title-period">.</span></h1>
+     <p class="property-subtitle" id="property-subtitle">Everything about the selected apartment, in one place.</p>
+    </div>
+    <div class="intro-right"><span id="property-status" class="status-chip">Available</span><span class="unit-ref" id="property-ref">UNIT / 301</span></div>
+   </section>
+
+   <section class="property-layout" aria-label="Details for the selected apartment">
+    <div class="property-primary">
+     <div id="property-visual" class="property-visual placeholder-visual">
+      <img id="plan-hero" src="" alt="Conceptual apartment floor plan" hidden />
+      <img id="interior-image" src="./assets/demo_poster.jpg" alt="Illustrative interior of demonstration apartment 301" hidden />
+      <div id="visual-placeholder" class="visual-placeholder"><span class="placeholder-monogram" aria-hidden="true">DN</span><span>VISUAL MATERIAL</span><strong>Floor Plan and Property Images</strong><small>To be supplied for a real project.</small></div>
+      <div id="interior-disclaimer" class="visual-caption" hidden>ILLUSTRATIVE INTERIOR · SEPARATE FROM THE SHOWN BUILDING</div>
+     </div>
+     <div class="visual-footer"><span class="visual-index">01 — APARTMENT OVERVIEW</span><span>Digital Nest Real Estate</span></div>
+     <div id="interior-mini" class="interior-mini" hidden>
+      <img src="./assets/demo_poster.jpg" alt="Illustrative image of the separate 3D demonstration interior for apartment 301" />
+      <div><strong>3D DEMO INTERIOR</strong><p>This stylised floor plan is based on the separate demonstration interior. It is not a technical drawing or a real apartment in the depicted building.</p></div>
+     </div>
+     <div class="info-section">
+      <div class="section-eyebrow">ABOUT THE APARTMENT</div>
+      <h2 id="property-description-title">Explore the Space.</h2>
+      <p id="property-description">The details shown here are illustrative. A real project would use verified plans, photographs and property specifications.</p>
+     </div>
+    </div>
+
+    <aside class="property-aside" aria-label="Apartment specifications">
+     <div class="summary-heading"><span>APARTMENT SPECIFICATIONS</span><span class="mini-dot"></span></div>
+     <div class="area-hero"><span>TOTAL AREA</span><div><strong id="property-area">81</strong><span>m²</span></div></div>
+     <div class="fact-grid">
+      <div class="fact"><span>FLOOR</span><strong id="property-floor">Third floor</strong></div>
+      <div class="fact"><span>LAYOUT</span><strong id="property-rooms">One-bedroom flat</strong></div>
+      <div class="fact"><span>STATUS</span><strong id="property-status-text">Available</strong></div>
+      <div class="fact"><span>PRICE</span><strong>Not Listed</strong></div>
+     </div>
+     <div class="plan-area">
+      <div class="plan-heading"><span>FLOOR PLAN</span><span class="dot-outline"></span></div>
+      <a id="property-plan-link" class="plan-preview-link" href="#" target="_blank" rel="noopener" hidden>
+       <img id="property-plan-thumb" src="" alt="Conceptual floor plan of the selected apartment" />
+       <span>↗ Open Full-Size Floor Plan</span>
+      </a>
+      <div id="property-plan-empty" class="plan-empty"><strong>Floor Plan Not Available</strong><p>No conceptual plan is available for this demo apartment.</p></div>
+      <p id="plan-disclaimer" class="plan-disclaimer" hidden>Illustrative plan · not an architectural drawing or an actual property.</p>
+     </div>
+     <div class="property-actions">
+      <a id="walk-link" href="./walkthrough.html?stan=301" class="primary-action" hidden>◎ Explore the Interior in 3D <span aria-hidden="true">↗</span></a>
+      <p id="walk-caption" class="walk-caption" hidden>Free-roaming tour of a separate demonstration interior, on desktop and mobile.</p>
+      <a id="pdf-download" class="secondary-action pdf-download" href="#" download hidden>↓ Download PDF Brochure</a>
+      <a id="compare-property" href="./uporedi.html?a=301&b=202" class="secondary-action compare-single">⇄ Compare with Another Apartment</a>
+      <button id="share-apartment" type="button" class="secondary-action share-action" aria-label="Share a link to the selected apartment">
+       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.7-4.2m-6.7 9 6.7 4"/></svg>
+       Share Apartment
+      </button>
+      <p id="share-feedback" class="share-feedback" role="status" aria-live="polite"></p>
+      <p id="share-local-note" class="share-local-note" hidden>This is a local test link. It works only on your computer or local network until the site is published.</p>
+     </div>
+    </aside>
+   </section>
+  </main>
+  <footer class="property-footer"><span>Digital Nest · 3D Real Estate</span><span>Apartment numbers, areas and availability are illustrative. No actual properties are offered.</span></footer>
+ </div>
+ <script type="module" src="./stan.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+THIRD-PARTY 3D MODEL CREDIT — DEMO APARTMENT 202
+
+Model: Appartement by SrMonteiro
+Author's profile: https://sketchfab.com/crispimrafael
+Original model: https://sketchfab.com/3d-models/appartement-6a7a5fe208344b2e8123a88923dbd5b3
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Digital Nest's demo uses a Sketchfab-converted GLB with 1K textures.
+For the V8.8 demonstration, the geometry of two bathroom doors was altered
+(direction and opening angle; surfaces obstructing passage were removed),
+and the 2D collision map was updated.
+
+Please retain this attribution in all publicly distributed versions of the demo.

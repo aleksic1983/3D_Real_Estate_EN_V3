@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover" />
+  <meta name="theme-color" content="#091522" />
+  <meta name="description" content="Digital Nest 3D Real Estate — poredjenje dva stana na jednom ekranu." />
+  <title>Compare Apartments | Digital Nest</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./uporedi.css" />
+</head>
+<body>
+<div class="compare-page">
+  <header class="compare-topbar">
+    <a class="compare-brand" href="./index.html" aria-label="Digital Nest — back to building">
+      <svg viewBox="0 0 42 46" fill="none" aria-hidden="true"><path d="M5 40V16L21 3l16 13v24M15 40V24h12v16M2 41h38" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+      <span><strong>Digital Nest</strong><small>3D REAL ESTATE EXPERIENCE</small></span>
+    </a>
+    <a id="back-to-building" class="back-link" href="./index.html">← Back to Building</a>
+  </header>
+  <div class="compare-titlebar">
+    <div class="compare-titles"><span class="eyebrow"><span class="line"></span> APARTMENT COMPARISON <span class="demo-tag">DEMO DATA</span></span>
+      <h1>Two Apartments. <em>Side by Side.</em></h1>
+      <p>Compare the details of two demonstration apartments side by side.</p>
+    </div>
+    <div id="area-difference" class="compare-stat" role="status" aria-live="polite"></div>
+  </div>
+  <main class="compare-grid" aria-label="Comparison of two apartments">
+    <article id="left-card" class="compare-card" aria-labelledby="left-title">
+      <div class="card-toolbar"><div class="card-label"><span class="pin-dot"></span> APARTMENT A</div><label class="selector"><span>CHOOSE AN APARTMENT</span><select id="left-select" aria-label="Apartment on the left"></select></label></div>
+      <div class="card-body">
+        <div class="card-name-row"><div><span class="unit-code" id="left-code">UNIT / 301</span><h2 id="left-title">Apartment 301<span>.</span></h2></div><span class="status-tag" id="left-status">Available</span></div>
+        <div class="area-block"><span>TOTAL AREA</span><div><strong id="left-area">81</strong><span>m²</span></div></div>
+        <div class="card-facts"><div><span>FLOOR</span><strong id="left-floor">Third floor</strong></div><div><span>LAYOUT</span><strong id="left-rooms">One-bedroom flat</strong></div><div><span>PRICE</span><strong>Not Listed</strong></div><div><span>AVAILABILITY</span><strong id="left-status-text">Available</strong></div></div>
+        <div class="media-preview" id="left-preview"><img id="left-photo" src="./assets/demo_poster.jpg" alt="Illustrative interior of demonstration apartment 301" hidden /><div class="media-placeholder" id="left-placeholder"><span class="plan-glyph" aria-hidden="true">▱</span><strong>Floor Plan / Images</strong><span>No property imagery available</span></div><span class="media-caption" id="left-caption" hidden>CONCEPT FLOOR PLAN · DEMO</span><a class="open-plan" id="left-open-plan" href="#" target="_blank" rel="noopener" hidden>View Full Plan ↗</a></div>
+        <div class="plan-notice"><span>FLOOR PLAN</span><p id="left-plan-message">No floor plan has been prepared for this demonstration apartment. Property details are illustrative.</p></div>
+        <div class="card-actions"><a id="left-details" class="details-action" href="./stan.html?stan=301">Apartment Details <span>↗</span></a><a id="left-tour" class="tour-action" href="./walkthrough.html?stan=301" hidden>◎ Free-Roam 3D Tour</a><a id="left-pdf" class="pdf-action" href="#" download hidden>↓ Download PDF Brochure</a></div>
+      </div>
+    </article>
+    <article id="right-card" class="compare-card" aria-labelledby="right-title">
+      <div class="card-toolbar"><div class="card-label"><span class="pin-dot"></span> APARTMENT B</div><label class="selector"><span>CHOOSE AN APARTMENT</span><select id="right-select" aria-label="Apartment on the right"></select></label></div>
+      <div class="card-body">
+        <div class="card-name-row"><div><span class="unit-code" id="right-code">UNIT / 202</span><h2 id="right-title">Apartment 202<span>.</span></h2></div><span class="status-tag" id="right-status">Available</span></div>
+        <div class="area-block"><span>TOTAL AREA</span><div><strong id="right-area">66</strong><span>m²</span></div></div>
+        <div class="card-facts"><div><span>FLOOR</span><strong id="right-floor">Second floor</strong></div><div><span>LAYOUT</span><strong id="right-rooms">Two-room flat + study</strong></div><div><span>PRICE</span><strong>Not Listed</strong></div><div><span>AVAILABILITY</span><strong id="right-status-text">Available</strong></div></div>
+        <div class="media-preview" id="right-preview"><img id="right-photo" src="./assets/demo_poster.jpg" alt="Illustrative interior of demonstration apartment 301" hidden /><div class="media-placeholder" id="right-placeholder"><span class="plan-glyph" aria-hidden="true">▱</span><strong>Floor Plan / Images</strong><span>No property imagery available</span></div><span class="media-caption" id="right-caption" hidden>CONCEPT FLOOR PLAN · DEMO</span><a class="open-plan" id="right-open-plan" href="#" target="_blank" rel="noopener" hidden>View Full Plan ↗</a></div>
+        <div class="plan-notice"><span>FLOOR PLAN</span><p id="right-plan-message">No floor plan has been prepared for this demonstration apartment. Property details are illustrative.</p></div>
+        <div class="card-actions"><a id="right-details" class="details-action" href="./stan.html?stan=202">Apartment Details <span>↗</span></a><a id="right-tour" class="tour-action" href="./walkthrough.html?stan=301" hidden>◎ Free-Roam 3D Tour</a><a id="right-pdf" class="pdf-action" href="#" download hidden>↓ Download PDF Brochure</a></div>
+      </div>
+    </article>
+  </main>
+  <footer class="compare-footer"><span>Digital Nest · 3D Real Estate</span><span>Illustrative data · Not a property listing · Interiors 301 and 202 are separate demo models</span></footer>
+</div>
+<script type="module" src="./uporedi.js"></script>
+</body>
+</html>
