@@ -29,7 +29,7 @@
     },
     {
       target: () => mobile() ? '#mobile-controls' : '.instructions',
-      title: 'Move i razgledanje',
+      title: 'Movement and Looking Around',
       text: () => mobile()
         ? 'Move with the virtual joystick on the left and drag across the scene to look around. Touch controls appear when you begin.'
         : 'Use W, A, S and D to move, your mouse to look around, Shift to move faster and Esc to release the cursor.'
@@ -180,7 +180,7 @@
     if (!highlightedElement) { closeGuide(); return; }
     guide.querySelector('#dn-tour-title').textContent = step.title;
     guide.querySelector('#dn-tour-description').textContent = typeof step.text === 'function' ? step.text() : step.text;
-    guide.querySelector('.dn-tour-progress').textContent = `Step ${index + 1} od ${steps.length}`;
+    guide.querySelector('.dn-tour-progress').textContent = `Step ${index + 1} of ${steps.length}`;
     guide.querySelector('.dn-tour-prev').hidden = index === 0;
     guide.querySelector('.dn-tour-next').innerHTML = index === steps.length - 1 ? 'Finish ✓' : 'Next <span aria-hidden="true">→</span>';
     highlightedElement.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'auto' });
